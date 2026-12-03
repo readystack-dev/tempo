@@ -6,13 +6,13 @@
 
 # Tempo: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/tempo:v3.1.1-CE-ubuntu24.04-r7`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/tempo:v3.1.1-CE-ubuntu24.04-r8`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v3.1.1-CE-ubuntu24.04-r7](https://github.com/readystack-dev/tempo/releases/tag/v3.1.1-CE-ubuntu24.04-r7)
-- Image: [`docker.io/readystack/tempo:v3.1.1-CE-ubuntu24.04-r7`](https://hub.docker.com/r/readystack/tempo/tags), manifest digest `sha256:e7248cbf2b1ec96013e325061e6637c8cb315c6ee2178bf941517ef3534b5cff`
+- Release: [v3.1.1-CE-ubuntu24.04-r8](https://github.com/readystack-dev/tempo/releases/tag/v3.1.1-CE-ubuntu24.04-r8)
+- Image: [`docker.io/readystack/tempo:v3.1.1-CE-ubuntu24.04-r8`](https://hub.docker.com/r/readystack/tempo/tags), manifest digest `sha256:1960945debacff660bee4593a90bfcfa3bcb132e1a87d1b77dea4b799d99b608`
 - Product page: https://readystack.dev/products/tempo
 - Source and build recipe: https://readystack.dev/products/tempo/recipe
-- Build trail: https://readystack.dev/products/tempo/trail/v3.1.1-CE-ubuntu24.04-r7
+- Build trail: https://readystack.dev/products/tempo/trail/v3.1.1-CE-ubuntu24.04-r8
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=tempo
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/grafana/tempo.
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-22 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 11 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`tempo`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-22; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/tempo.
@@ -45,7 +45,7 @@ Tempo is distributed under its upstream licence (AGPL-3.0-only); the kit contain
 
 ## Download
 
-From the [v3.1.1-CE-ubuntu24.04-r7 release](https://github.com/readystack-dev/tempo/releases/tag/v3.1.1-CE-ubuntu24.04-r7): `ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r7.tar.gz` (500.7 MB), SHA-256 `94af20375f996d21a27abfc275113797264c50363877b848b979d42ed9d1beae`.
+From the [v3.1.1-CE-ubuntu24.04-r8 release](https://github.com/readystack-dev/tempo/releases/tag/v3.1.1-CE-ubuntu24.04-r8): `ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r8.tar.gz` (501.1 MB), SHA-256 `b180b749e7361e46adecf3980f876a3073853d301cec2c7a92fb8cf2b7e4b094`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r7.rebuild.json.sigstore ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r7.rebuild.json
+  --bundle ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r8.rebuild.json.sigstore ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r8.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r7.tar.gz
-cd v3.1.1-CE-ubuntu24.04-r7
+tar -xpzf ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r8.tar.gz
+cd v3.1.1-CE-ubuntu24.04-r8
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r7.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-tempo-v3.1.1-CE-ubuntu24.04-r8.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

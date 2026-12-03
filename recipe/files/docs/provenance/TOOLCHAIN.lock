@@ -50,7 +50,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1157,
+  "chain_id": 1393,
   "dep_bumps": [
     {
       "module": "github.com/go-jose/go-jose/v4",
@@ -76,6 +76,171 @@
       "module": "github.com/apache/thrift",
       "to": "v0.25.0",
       "why": "CVE-2026-63772, CVE-2026-66055, CVE-2026-82458, CVE-2026-83663, CVE-2026-94637: github.com/apache/thrift v0.24.0 -> v0.25.0 (the five highs G8 found in chain 930, 2026-11-10; OSV lists them under no advisory yet)"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/config/configgrpc",
+      "to": "v1.71.0",
+      "why": "GHSA-vf52-ppm4-c35w (high, published 2026-12-02): go.opentelemetry.io/collector/config/configgrpc v0.153.0 -> v1.71.0, the first fixed release (the OpenTelemetry Collector gRPC/HTTP zstd decoder lets an unauthenticated client exhaust memory; the module went v1 under the same path at v1.69.0, so there is no fixed v0 release); upstream tempo requires go.opentelemetry.io/collector/config/configgrpc v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/config/confighttp",
+      "to": "v1.71.0",
+      "why": "GHSA-vf52-ppm4-c35w (high, published 2026-12-02): go.opentelemetry.io/collector/config/confighttp v0.153.0 -> v1.71.0, the first fixed release (the OpenTelemetry Collector gRPC/HTTP zstd decoder lets an unauthenticated client exhaust memory; the module went v1 under the same path at v1.69.0, so there is no fixed v0 release); upstream tempo requires go.opentelemetry.io/collector/config/confighttp v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/client",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/client v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/client v1.71.0 from commit 80f513f965b2 (#8361, 2026-11-09) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/component",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/component v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/component v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/component/componenttest",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/component/componenttest v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/component/componenttest v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/config/configopaque",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/config/configopaque v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/config/configopaque v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/config/configoptional",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/config/configoptional v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/config/configoptional v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/config/configtls",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/config/configtls v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/config/configtls v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/confmap",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/confmap v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/confmap v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/consumer",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/consumer v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/consumer v1.71.0 from commit 80f513f965b2 (#8361, 2026-11-09) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/exporter",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/exporter v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/exporter v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/exporter/exporterhelper",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/exporter/exporterhelper v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/exporter/exporterhelper v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/exporter/exportertest",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/exporter/exportertest v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/exporter/exportertest v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/exporter/otlpexporter",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/exporter/otlpexporter v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/exporter/otlpexporter v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/exporter/otlphttpexporter",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/exporter/otlphttpexporter v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/exporter/otlphttpexporter v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/otelcol",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/otelcol v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/otelcol v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/pdata",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/pdata v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/pdata v1.71.0 from commit 80f513f965b2 (#8361, 2026-11-09) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/pdata/testdata",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/pdata/testdata v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/pdata/testdata v0.165.0 from commit 80f513f965b2 (#8361, 2026-11-09) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/processor",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/processor v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/processor v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/receiver",
+      "to": "v1.71.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/receiver v1.59.0 -> v1.71.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v1.59.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/receiver v1.71.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/receiver/otlpreceiver",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/receiver/otlpreceiver v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/receiver/otlpreceiver v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "go.opentelemetry.io/collector/service",
+      "to": "v0.165.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): go.opentelemetry.io/collector/service v0.153.0 -> v0.165.0. The OpenTelemetry Collector modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires go.opentelemetry.io/collector/service v0.165.0 from commit f3bfd4e95271 (#8373, 2026-11-11), the one that moved configgrpc and confighttp to v1.71.0, and there its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/exporter/zipkinexporter",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/exporter/zipkinexporter v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/exporter/zipkinexporter v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl",
+      "to": "v1.3.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl v0.153.0 -> v1.3.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/pkg/ottl v1.3.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/pkg/sampling",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/pkg/sampling v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/pkg/sampling v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/jaeger v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/processor/filterprocessor v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanpruningprocessor",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanpruningprocessor v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/processor/spanpruningprocessor v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver",
+      "to": "v0.161.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver v0.153.0 -> v0.161.0. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/receiver/kafkareceiver v0.161.0 from commit 40eeee3025bf (#8379, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/receiver/zipkinreceiver v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor",
+      "to": "v0.161.0",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor v0.153.0 -> v0.161.0. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo required github.com/open-telemetry/opentelemetry-collector-contrib/processor/deltatocumulativeprocessor v0.161.0 from commit dfe21cec83d2 (#8219, 2026-10-29) until #8317 (2026-11-12), and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet. Indirect: v3.1.1's prometheus v0.312.0 imports it (storage/remote), so go mod tidy leaves v0.153.0, which does not compile against collector v0.165.0 (undefined: xconfmap.Validator). Tempo main moved it to v0.163.0 only with prometheus v0.315.1 (#8317, which also changes pkg/regexp/regexp.go's copy of prometheus internals); this build keeps prometheus v0.312.0, so it takes v0.161.0, the version upstream ran with configgrpc v1.71.0 and prometheus v0.312.0"
+    },
+    {
+      "module": "github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/azure",
+      "to": "v0.164.1",
+      "why": "Moves with the configgrpc/confighttp v1.71.0 floor (GHSA-vf52-ppm4-c35w (high, published 2026-12-02)): github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/azure v0.153.0 -> v0.164.1. The OpenTelemetry Collector-Contrib modules are released and tested as one set, and configgrpc v1.71.0 over tempo v3.1.1's v0.153.0 set does not stay consistent; upstream tempo requires github.com/open-telemetry/opentelemetry-collector-contrib/pkg/translator/azure v0.164.1 from commit 6ce37a30b21a (#8332, 2026-11-10) on, and at f3bfd4e95271 (#8373, 2026-11-11), the commit that moved configgrpc and confighttp to v1.71.0, its go.mod holds this whole Collector/Contrib set beside github.com/prometheus/prometheus v0.312.0, as v3.1.1 has; no tempo release carries it yet. Indirect (kafkareceiver's Azure encoding, linked into the binary): go mod tidy alone stops at v0.161.0, which kafkareceiver v0.161.0 requires; v0.164.1 is the version upstream's set runs"
     }
   ],
   "expected_residuals": [],
@@ -91,7 +256,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -126,9 +291,9 @@
     "go_version_required": "1.27.3",
     "ref": "v3.1.1",
     "repo": "https://github.com/grafana/tempo",
-    "source_date_epoch": 1795164606,
+    "source_date_epoch": 1796194308,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.1.1-CE-ubuntu24.04-r7 was cut (2026-11-20T08:50:06Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9db7df79d2af, dated 2026-10-21T15:24:36Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v3.1.1-CE-ubuntu24.04-r8 was cut (2026-12-02T06:51:48Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9db7df79d2af, dated 2026-10-21T15:24:36Z (source.commit_epoch).",
     "vendor_committed": true
   },
   "version": "v3.1.1"

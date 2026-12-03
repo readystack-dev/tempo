@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "tempo",
-  "image": "readystack/tempo:v3.1.1-CE-ubuntu24.04-r7",
+  "image": "readystack/tempo:v3.1.1-CE-ubuntu24.04-r8",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/grafana/tempo",
@@ -17,8 +17,8 @@
     "_version_note": "Retargeted 2026-10-22 to v3.1.1, the latest Tempo GA (2026-10-21). go.mod at v3.1.1 declares `go 1.27.3` (v3.0.3 said 1.26.5) with no toolchain directive, so the builder moved from the golang:1.26 line to golang:1.27.3-bookworm: under GOTOOLCHAIN=local and --network=none an older toolchain refuses the module and cannot download a newer one. Upstream's own v3.1.1 release binary reports go1.27.3. There is no go.work in the tree, so GOWORK=off is not needed (L-A50).",
     "_vendor_note": "Tempo COMMITS its vendor/ directory (440 modules, vendor/modules.txt present), so -mod=vendor builds offline straight from the checkout. loki does not do this and needs `go mod vendor` first. Any dep_bump still requires a re-vendor, because the bumped module has to physically land in vendor/ or the build fails closed rather than silently using the old code. Sets source.vendor_committed so the vendor stage KEEPS upstream's own vendor/ (440 modules) instead of running `go mod tidy -e && go mod vendor` over it. The knob applies only while dep_bumps is empty -- bumps are stated as floors by `go mod edit -require` and need the following tidy to MVS-reconcile them, so the moment a bump is added the normal tidy+re-vendor path returns automatically.",
     "_submodule_note": "./tools is a SEPARATE go module (github.com/grafana/tempo/tools) holding chloggen and friends. It is developer tooling, is not imported by any cmd/, and must not be built or shipped -- this is NOT the etcd multi-module case, the product binaries all live in the root module.",
-    "source_date_epoch": 1795164606,
-    "source_date_epoch_provenance": "the time release v3.1.1-CE-ubuntu24.04-r7 was cut (2026-11-20T08:50:06Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9db7df79d2af, dated 2026-10-21T15:24:36Z (source.commit_epoch).",
+    "source_date_epoch": 1796194308,
+    "source_date_epoch_provenance": "the time release v3.1.1-CE-ubuntu24.04-r8 was cut (2026-12-02T06:51:48Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9db7df79d2af, dated 2026-10-21T15:24:36Z (source.commit_epoch).",
     "vendor_committed": true,
     "commit": "9db7df79d2af105a90d96484e6403e1fda0d011e",
     "source_date_epoch_basis": "release-cut",
